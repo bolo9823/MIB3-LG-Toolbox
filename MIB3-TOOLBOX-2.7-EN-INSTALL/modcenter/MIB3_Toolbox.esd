@@ -211,11 +211,11 @@ script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
 label "Restart radio"
 
-screen AA_wireless Mods
+screen FAZIT Mods
 
 keyValue
 value String per 0x01c100e7 20
-label "Wireless Android Auto in every country"
+label "Fazit Cleaning"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_aa.sh"
@@ -227,7 +227,7 @@ label "READ state to USB (no changes)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/aa_region.sh"
-label "UNLOCK (backup to USB + change + restart)"
+label "Cleaning (backup to USB + change + restart)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
