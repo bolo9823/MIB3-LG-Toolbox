@@ -11,7 +11,7 @@ engineering menu (GEM). The mods are installed, removed and switched there
                     TPMS screen; may need modified RDKS / module 65 software)
   CarPlay_AA        SmartLink 1.0.2 by James111223 (published with permission), FULL or LITE
                     supported: MOI3_EU_VW_R8830L (0883), R8890L (0889), R8900L (0890)
-  AA_wireless       wireless Android Auto in every country (region patch by another author,
+  FAZIT             Removes component protection and unlocks navigation, CarPlay/Android Auto,
                     one-shot ksend; the radio state is saved to the USB stick first)
   Offroad           own Offroad tab in Driving data (PROTOTYPE: compass, altitude, wheel angle)
   Screen_colour     screen accent colour (remembered, re-applied after each start)
