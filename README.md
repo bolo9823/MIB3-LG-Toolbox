@@ -29,10 +29,10 @@ The Toolbox was developed and tested on 0883 / 9.2". Individual mods list their 
 |---|---|---|---|
 | `GPS_on_USB` | **GPS on USB**: feeds a u-blox USB receiver into the factory navigation | MIB3 Toolbox (MIT) | For units without a GNSS module. Live satellite view, test options |
 | `Climate` | **Climate screen** v3.7: dual zone, heated seats, A/C and recirculation, pop-ups | MIB3 Toolbox, based on a climate mod by another author | **9.2" only**. The installer refuses on 8" |
-| `Sport_Monitor` | **Extended Sport Monitor** 1.0.1: an extra Sport page with car data | another author | Needs 5F adaptation `menu_display_SportHMI` and `menu_display_SportHMI_over_threshold_high` = activated |
+| `Sport_Monitor` | **Extended Sport Monitor** 1.0.1: an extra Sport page with car data |**James111223** | Needs 5F adaptation `menu_display_SportHMI` and `menu_display_SportHMI_over_threshold_high` = activated |
 | `Tyre_temperature` | **MOI3 TPMS Temperature** 1.0.6: tyre temperatures on the TPMS screen | **James111223** | May need modified RDKS (module 65) software to send temperatures |
 | `CarPlay_AA` | **SmartLink** 1.0.2, **FULL** or **LITE** | **James111223** (published with permission) | See below |
-| `AA_wireless` | **Wireless Android Auto in every country** (region patch) | another author | One-shot change. The radio state is saved to the USB stick first |
+| `FAZIT` | **Removes component protection and unlocks navigation, CarPlay/Android Auto** Prototype | MIB3 Toolbox (MIT) | One-shot change. The radio state is saved to the USB stick first |
 | `Offroad` | **Offroad tab** in Driving data: compass, altitude, wheel angle | MIB3 Toolbox (MIT) | **Prototype**. Own page, not the factory offroad monitor |
 | `Screen_colour` | **Accent colour** of the radio (VW palette + custom colours) | MIB3 Toolbox (MIT) | Works without ambient lighting. Remembered across restarts |
 | `Tools` | Car data scanner, screen scanner, logs, safe mode, restart | MIB3 Toolbox (MIT) | Scanners are read-only |
@@ -98,8 +98,8 @@ Run `MIB3-TOOLBOX-<version>-XX-REMOVE.zip` the same way. It removes only the Too
 
 ## Credits
 
-- **James111223**: SmartLink (CarPlay / Android Auto) and MOI3 TPMS Temperature. Published in the Toolbox with the author's permission.
-- The authors of Extended Sport Monitor, the original climate mod and the wireless-AA region patch.
+- **James111223**: SmartLink (CarPlay / Android Auto),Sport Monitor and MOI3 TPMS Temperature. Published in the Toolbox with the author's permission.
+- The original climate mod and the wireless-AA region patch.
 - MIB3 Toolbox: GPS bridge, screen colour, Offroad tab, scanners, GEM fix and the Toolbox itself. Released under the MIT licence.
 
 ## Licence
