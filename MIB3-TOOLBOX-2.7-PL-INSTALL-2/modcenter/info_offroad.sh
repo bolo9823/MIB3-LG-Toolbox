@@ -1,12 +1,14 @@
 #!/bin/sh
 unset LD_PRELOAD
 cat <<'TXT'
-=== Zakladka Offroad (PROTOTYP 1) ===
-Dodaje przycisk "Offroad" w dolnym pasku Danych jazdy
-(obok "Sport"). Strona Offroad pokazuje:
- - kompas i wysokosc (z GPS USB - most GPS musi dzialac),
- - skret kol (z kata kierownicy z auta).
-Wlasna strona Toolboxa, nie fabryczny monitor offroad.
+=== Zakladka Offroad ===
+Pokazuje w dolnym pasku Danych jazdy (obok "Sport")
+przycisk "Offroad", ktory radio fabrycznie ma ukryty.
+Przycisk otwiera fabryczny monitor offroad radia -
+wymaga aktywnego kodu SWaP offroad (kupionego/
+aktywowanego przez uzytkownika). Toolbox niczego
+nie aktywuje, tylko pokazuje przycisk.
 Wszystko tylko w pamieci - restart radia = oryginal.
 WLACZ dziala od razu i po kazdym starcie, WYLACZ po restarcie.
+Ikona: przyciski "Ikona zakladki +1 / -1".
 TXT

@@ -5,7 +5,7 @@ screen MIB3_Toolbox Main
 
 keyValue
 value String per 0x01c100e7 20
-label "MIB3 Toolbox v2.8 - mody do VW MIB3 LG (MOI3)"
+label "MIB3 Toolbox v2.8.8 - mody do VW MIB3 LG (MOI3)"
 
 keyValue
 value String per 0x01c100e7 20
@@ -17,7 +17,7 @@ label "i spowodowac utrate gwarancji. Ostroznie!"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/status.sh"
-label "Stan modow (Toolbox v2.8)"
+label "Stan modow (Toolbox v2.8.8)"
 
 screen Mody MIB3_Toolbox
 
@@ -211,11 +211,11 @@ script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
 label "Restart radia"
 
-screen FAZIT Mody
+screen CP off SWAP Mody
 
 keyValue
 value String per 0x01c100e7 20
-label "CP off I FEC aktywacja"
+label "CP off I Aktywacja SWAP"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_aa.sh"
@@ -237,7 +237,7 @@ screen Offroad Mody
 
 keyValue
 value String per 0x01c100e7 20
-label "Zakladka Offroad w Danych jazdy (PROTOTYP)"
+label "Zakladka Offroad w Danych jazdy"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_offroad.sh"
