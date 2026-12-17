@@ -87,7 +87,7 @@ Run `MIB3-TOOLBOX-<version>-XX-REMOVE.zip` the same way. It removes only the Too
 - **Safe mode.** After 4 unfinished boots in a row, all mods are switched off automatically. Turn it off in `Tools`.
 - **In-memory changes.** The screen colour, the Offroad tab and the GEM script fix live only in the HMI's memory. A radio restart always brings back the factory state.
 - **Read-only scanners.** The car data and screen scanners only observe. Nothing is sent to the car.
-- **Region patch.** `AA_wireless` saves the radio state to the USB stick before the change. Without a stick, nothing is changed.
+- **FAZIT** `Fazit` saves the radio state to the USB stick before the change. Without a stick, nothing is changed.
 - **No licence bypass.** The Toolbox does not unlock licensed (FeC/SWaP) features.
 
 ---
