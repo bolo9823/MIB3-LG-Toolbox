@@ -5,7 +5,7 @@ screen MIB3_Toolbox Main
 
 keyValue
 value String per 0x01c100e7 20
-label "MIB3 Toolbox v2.8.7 - mods for VW MIB3 LG (MOI3)"
+label "MIB3 Toolbox v2.8.8 - mods for VW MIB3 LG (MOI3)"
 
 keyValue
 value String per 0x01c100e7 20
@@ -17,7 +17,7 @@ label "radio and void your warranty. Be careful!"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/status.sh"
-label "Mod status (Toolbox v2.8.7)"
+label "Mod status (Toolbox v2.8.8)"
 
 screen Mods MIB3_Toolbox
 
@@ -215,7 +215,7 @@ screen FAZIT Mods
 
 keyValue
 value String per 0x01c100e7 20
-label "Fazit Cleaning"
+label "CP off, SWaP activation"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_aa.sh"
@@ -237,7 +237,7 @@ screen Offroad Mods
 
 keyValue
 value String per 0x01c100e7 20
-label "Offroad: tab disabled (see description)"
+label "Offroad tab in Driving data"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_offroad.sh"

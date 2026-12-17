@@ -1,11 +1,13 @@
 #!/bin/sh
 unset LD_PRELOAD
 cat <<'TXT'
-=== Offroad tab - DISABLED ===
-The tab bar itself opens a view when a button is pressed.
-For "Offroad" that was the factory offroad monitor, which
-the Toolbox does not open. So the tab is disabled now
-(the button is not shown).
-Planned: an Offroad page as another page of the Sport view
-(arrows < >), with its own gauges.
+=== Offroad tab ===
+Shows an "Offroad" button in the bottom bar of Driving data
+(next to "Sport"), which the radio hides from the factory.
+The button opens the radio's own offroad monitor - it needs
+an active offroad SWaP code (bought/activated by the user).
+The Toolbox activates nothing, it only shows the button.
+Everything in memory only - radio restart = original.
+ON works immediately and after every start, OFF after restart.
+Icon: the "Tab icon +1 / -1" buttons.
 TXT
