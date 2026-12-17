@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# MOI3 Mod Center 2.7 - GEM control panel for the MOI3 mods (VW MIB3 LG / MOI3). Python 2.7 on the unit.
+# MOI3 Mod Center 2.8 - GEM control panel for the MOI3 mods (VW MIB3 LG / MOI3). Python 2.7 on the unit.
 #  * boot hook (with boot counter -> safe mode after 4 unfinished boots in a row)
 #  * loads a small agent into the HMI that fixes GEM "script" buttons in memory (GEM runs them as
 #    "cmd /c ..." on non-QNX systems); nothing on disk is changed for that
@@ -9,7 +9,7 @@
 # Free software (MIT License). Not for sale.
 from __future__ import print_function
 import os,sys,re,time,json,stat,socket,signal,struct,shutil,imp,glob,hashlib,zipfile,tempfile,subprocess
-VERSION='2.7'
+VERSION='2.8'
 LANG='en'   # 'en' in the English build
 BASE='/data/moi3-modcenter'
 AGENT_DIR=BASE+'/agent'
@@ -53,7 +53,7 @@ BLOCK=BEGIN+b'''if [ -f /data/moi3-modcenter/modcenter.py ] && [ ! -L /data/moi3
         if [ -f /data/moi3-hmi-tyretemp/enabled ]; then echo 0 > /data/moi3-hmi-tyretemp/enabled 2>/dev/null || :; fi
         rm -f /data/moi3-gnss/enabled 2>/dev/null || :
     fi
-    /usr/bin/systemd-run --quiet --no-block --unit=moi3-modcenter --property=Type=simple /usr/bin/python2.7 -B /data/moi3-modcenter/modcenter.py run >/dev/null 2>&1 || :
+    /usr/bin/systemd-run --quiet --no-block --unit=moi3-modcenter --property=Type=simple /usr/bin/python2.8 -B /data/moi3-modcenter/modcenter.py run >/dev/null 2>&1 || :
 fi
 '''+END
 # Blocks written by earlier Mod Center versions (replaced on update, removed on uninstall).
@@ -282,7 +282,7 @@ def status_view():
         out.append(gps_line(lv)[10:])
     else:out.append('not installed (GPS_on_USB -> INSTALL)')
     out.append('')
-    out.append('--- Climate (dual zone, seats, pop-ups)')
+    out.append("--- Climate (dual zone, seats, pop-ups; based on James111223's mod)")
     if os.path.isfile(CLIMATE+'/app/climate.jar'):
         en=rdtxt(CLIMATE+'/enabled',8).strip()=='1'
         st=jload('/run/moi3-hmi-climate/status.json') or {}
@@ -290,7 +290,7 @@ def status_view():
         out.append('Enabled: %s   state: %s'%(yn(en),st.get('status','-')))
     else:out.append('not installed (Climate -> INSTALL)')
     out.append('')
-    out.append('--- Extended Sport Monitor')
+    out.append('--- Extended Sport Monitor (author James111223)')
     if os.path.isdir(SPORT) and (glob.glob(SPORT+'/*.jar') or glob.glob(SPORT+'/*/*.jar') or os.path.isfile(SPORT+'/enabled')):
         en=rdtxt(SPORT+'/enabled',8).strip()=='1'
         rt=jload(SPORT+'/runtime.json') or {}

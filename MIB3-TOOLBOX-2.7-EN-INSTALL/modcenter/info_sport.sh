@@ -2,7 +2,7 @@
 unset LD_PRELOAD
 cat <<'TXT'
 === Sport Monitor - Extended Sport Monitor 1.0.1 ===
-(mod by another author)
+(author: James111223)
 Adds an extra Sport Monitor page with car data:
 temperatures, pressures, speed, gear - as far as the car's
 gateway passes this data to the radio.

@@ -2,7 +2,7 @@
 unset LD_PRELOAD
 cat <<'TXT'
 === Climate - climate screen mod v3.7 ===
-(based on a climate mod by another author)
+(based on James111223's climate mod)
 - dual zone: driver and passenger temperature, symmetric
 - driver and passenger seat heating above the temperatures,
   yellow level bars, factory icons
