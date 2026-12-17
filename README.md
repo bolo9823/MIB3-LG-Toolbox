@@ -29,7 +29,7 @@ The Toolbox was developed and tested on 0883 / 9.2". Individual mods list their 
 
 | GEM menu | Mod | Author | Notes |
 |---|---|---|---|
-| `GPS_on_USB` | **GPS on USB**: feeds a u-blox USB receiver into the factory navigation | Bolo9823 (MIT) | For units without a GNSS module. Live satellite view, test options |
+| `GPS_on_USB` | **GPS on USB**: feeds a u-blox USB receiver into the factory navigation | Bolo9823 (MIT) | For units without a GNSS module. Live satellite view, test options (test on U-blox 7) |
 | `Climate` | **Climate screen** v3.7: dual zone, heated seats, A/C and recirculation, pop-ups | Bolo9823, based on **James111223**'s climate mod | **9.2" only**. The installer refuses on 8" |
 | `Sport_Monitor` | **Extended Sport Monitor** 1.0.1: an extra Sport page with car data | **James111223** | Needs 5F adaptation `menu_display_SportHMI` and `menu_display_SportHMI_over_threshold_high` = activated |
 | `Tyre_temperature` | **MOI3 TPMS Temperature** 1.0.6: tyre temperatures on the TPMS screen | **James111223** | May need modified RDKS (module 65) software to send temperatures |
