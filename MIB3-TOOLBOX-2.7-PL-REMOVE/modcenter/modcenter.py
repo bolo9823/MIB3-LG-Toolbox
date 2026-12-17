@@ -9,7 +9,7 @@
 # Free software (MIT License). Not for sale.
 from __future__ import print_function
 import os,sys,re,time,json,stat,socket,signal,struct,shutil,imp,glob,hashlib,zipfile,tempfile,subprocess
-VERSION='2.8.7'
+VERSION='2.8.8'
 LANG='pl'   # 'en' in the English build
 BASE='/data/moi3-modcenter'
 AGENT_DIR=BASE+'/agent'
