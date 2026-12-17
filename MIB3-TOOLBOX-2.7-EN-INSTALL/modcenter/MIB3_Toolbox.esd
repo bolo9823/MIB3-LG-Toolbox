@@ -5,7 +5,7 @@ screen MIB3_Toolbox Main
 
 keyValue
 value String per 0x01c100e7 20
-label "MIB3 Toolbox v2.8 - mods for VW MIB3 LG (MOI3)"
+label "MIB3 Toolbox v2.8.7 - mods for VW MIB3 LG (MOI3)"
 
 keyValue
 value String per 0x01c100e7 20
@@ -17,7 +17,7 @@ label "radio and void your warranty. Be careful!"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/status.sh"
-label "Mod status (Toolbox v2.8)"
+label "Mod status (Toolbox v2.8.7)"
 
 screen Mods MIB3_Toolbox
 
@@ -237,7 +237,7 @@ screen Offroad Mods
 
 keyValue
 value String per 0x01c100e7 20
-label "Offroad tab in Driving data (PROTOTYPE)"
+label "Offroad: tab disabled (see description)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_offroad.sh"
@@ -250,6 +250,14 @@ label "ON (immediately)"
 script
 value sys 1 0x0101 "/data/moi3-modcenter/offroad_off.sh"
 label "OFF (after restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/offroad_icon_next.sh"
+label "Tab icon: next (+1)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/offroad_icon_prev.sh"
+label "Tab icon: previous (-1)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"

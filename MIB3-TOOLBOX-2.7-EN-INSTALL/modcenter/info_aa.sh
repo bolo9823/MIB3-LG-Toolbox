@@ -1,9 +1,9 @@
 #!/bin/sh
 unset LD_PRELOAD
 cat <<'TXT'
-=== Wireless Android Auto - region ===
+=== FAZIT ===
 Removes component protection and unlocks navigation, CarPlay/Android Auto
-One-time change - Cleaning sends the same command as the
+One-time change - UNLOCK sends the same command as the
 original USB patch (ksend), then the radio restarts.
 Needs a USB stick (FAT32): before the change the radio state
 is backed up to it (folder MIB3-TOOLBOX-AA-REGION).
