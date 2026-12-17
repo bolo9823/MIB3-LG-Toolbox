@@ -2,7 +2,7 @@
 unset LD_PRELOAD
 cat <<'TXT'
 === Sport Monitor - Extended Sport Monitor 1.0.1 ===
-(mod innego autora)
+(autor: James111223)
 Dodaje dodatkowa strone Sport Monitora w radiu z danymi z auta:
 temperatury, cisnienia, predkosc, bieg - o ile gateway auta
 przepuszcza te dane do radia.

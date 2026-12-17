@@ -1,8 +1,8 @@
 #!/bin/sh
 unset LD_PRELOAD
 cat <<'TXT'
-=== Czyszczenie FAZIT ===
-Usuwa Ochronę komponentu oraz aktywuje nawigacje,Carplay/AA
+=== FAZIT (BETA) ===
+Odblokowuje Nawigacje,Carplay/AA, zdejmuje ochronę komponentu
 Jednorazowa zmiana - przycisk ODBLOKUJ wysyla to samo
 polecenie co oryginalna lata z pendrive (ksend),
 potem radio samo sie restartuje.

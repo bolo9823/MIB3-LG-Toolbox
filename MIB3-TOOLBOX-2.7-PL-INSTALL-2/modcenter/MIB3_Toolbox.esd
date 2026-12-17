@@ -1,11 +1,11 @@
-# MIB3 Toolbox (MOI3 Mod Center 2.7) - GEM screens. Installed by MIB3-TOOLBOX-INSTALL, removed by MIB3-TOOLBOX-REMOVE.
+# MIB3 Toolbox (MOI3 Mod Center 2.8) - GEM screens. Installed by MIB3-TOOLBOX-INSTALL, removed by MIB3-TOOLBOX-REMOVE.
 # GEM on this unit does not scroll: every screen keeps at most 7 rows (text + buttons + submenus).
 
 screen MIB3_Toolbox Main
 
 keyValue
 value String per 0x01c100e7 20
-label "MIB3 Toolbox v2.7 - mody do VW MIB3 LG (MOI3)"
+label "MIB3 Toolbox v2.8 - mody do VW MIB3 LG (MOI3)"
 
 keyValue
 value String per 0x01c100e7 20
@@ -17,7 +17,7 @@ label "i spowodowac utrate gwarancji. Ostroznie!"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/status.sh"
-label "Stan modow (Toolbox v2.7)"
+label "Stan modow (Toolbox v2.8)"
 
 screen Mody MIB3_Toolbox
 
@@ -215,7 +215,7 @@ screen FAZIT Mody
 
 keyValue
 value String per 0x01c100e7 20
-label "Usuwa CP oraz aktywuje Carplay/AA"
+label "Zdjęcie CP, aktywacja SWAP"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_aa.sh"

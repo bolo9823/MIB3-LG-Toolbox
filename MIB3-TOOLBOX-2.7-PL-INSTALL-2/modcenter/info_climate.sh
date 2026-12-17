@@ -2,7 +2,7 @@
 unset LD_PRELOAD
 cat <<'TXT'
 === Klimatyzacja - mod ekranu klimatyzacji v3.7 ===
-(na bazie moda klimatyzacji innego autora)
+(na bazie moda klimatyzacji Jamesa111223)
 - dwie strefy: temperatura kierowcy i pasazera symetrycznie
 - grzanie foteli kierowcy i pasazera nad temperaturami,
   zolte kreski poziomu, fabryczne piktogramy
