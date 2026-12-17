@@ -2,7 +2,7 @@
 unset LD_PRELOAD
 cat <<'TXT'
 === FAZIT ===
-Removes component protection and unlocks navigation, CarPlay/Android Auto
+Cleaning Fazit and Activation FEC
 One-time change - UNLOCK sends the same command as the
 original USB patch (ksend), then the radio restarts.
 Needs a USB stick (FAT32): before the change the radio state

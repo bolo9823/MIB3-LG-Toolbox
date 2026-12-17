@@ -215,7 +215,7 @@ screen FAZIT Mods
 
 keyValue
 value String per 0x01c100e7 20
-label "CP off, SWaP activation"
+label "Cleaning Fazit and activation FEC"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_aa.sh"
