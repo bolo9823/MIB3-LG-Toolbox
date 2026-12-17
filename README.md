@@ -4,6 +4,8 @@
 
 Install the Toolbox once from a USB stick. After that, every mod can be installed, removed, switched on or off and diagnosed from a single GEM screen, `MIB3_Toolbox`. You do not need a computer, SSH or a new USB package for each mod.
 
+**Toolbox author: Bolo9823.** This project is **completely free** — see [Price](#price).
+
 > **Use at your own risk.** Modifying the head unit can damage it and may void your warranty. This project is not affiliated with, endorsed by or supported by Volkswagen AG or LG Electronics.
 
 Available in **English** and **Polish**. Each language is a separate USB package.
@@ -27,15 +29,15 @@ The Toolbox was developed and tested on 0883 / 9.2". Individual mods list their 
 
 | GEM menu | Mod | Author | Notes |
 |---|---|---|---|
-| `GPS_on_USB` | **GPS on USB**: feeds a u-blox USB receiver into the factory navigation | MIB3 Toolbox (MIT) | For units without a GNSS module. Live satellite view, test options |
-| `Climate` | **Climate screen** v3.7: dual zone, heated seats, A/C and recirculation, pop-ups | Bolo9823 | **9.2" only**. The installer refuses on 8" |
-| `Sport_Monitor` | **Extended Sport Monitor** 1.0.1: an extra Sport page with car data |**James111223** | Needs 5F adaptation `menu_display_SportHMI` and `menu_display_SportHMI_over_threshold_high` = activated |
+| `GPS_on_USB` | **GPS on USB**: feeds a u-blox USB receiver into the factory navigation | Bolo9823 (MIT) | For units without a GNSS module. Live satellite view, test options |
+| `Climate` | **Climate screen** v3.7: dual zone, heated seats, A/C and recirculation, pop-ups | Bolo9823, based on **James111223**'s climate mod | **9.2" only**. The installer refuses on 8" |
+| `Sport_Monitor` | **Extended Sport Monitor** 1.0.1: an extra Sport page with car data | **James111223** | Needs 5F adaptation `menu_display_SportHMI` and `menu_display_SportHMI_over_threshold_high` = activated |
 | `Tyre_temperature` | **MOI3 TPMS Temperature** 1.0.6: tyre temperatures on the TPMS screen | **James111223** | May need modified RDKS (module 65) software to send temperatures |
 | `CarPlay_AA` | **SmartLink** 1.0.2, **FULL** or **LITE** | **James111223** (published with permission) | See below |
-| `FAZIT` | **Removes component protection and unlocks navigation, CarPlay/Android Auto** Prototype | Bolo9823 | One-shot change. The radio state is saved to the USB stick first |
+| `FAZIT` | **Removes component protection and unlocks navigation, CarPlay/Android Auto Prototype** | another author | One-shot change. The radio state is saved to the USB stick first |
 | `Offroad` | **Offroad tab** in Driving data: compass, altitude, wheel angle | Bolo9823 (MIT) | **Prototype**. Own page, not the factory offroad monitor |
 | `Screen_colour` | **Accent colour** of the radio (VW palette + custom colours) | Bolo9823 (MIT) | Works without ambient lighting. Remembered across restarts |
-| `Tools` | Car data scanner, screen scanner, logs, safe mode, restart | Bolo9823 | Scanners are read-only |
+| `Tools` | Car data scanner, screen scanner, logs, safe mode, restart | Bolo9823 (MIT) | Scanners are read-only |
 
 Third-party mods are installed with **their own, unchanged installers** from checksum-verified packages. The Toolbox only starts them and shows the result.
 
@@ -56,6 +58,8 @@ To switch between versions: **REMOVE → Restart radio → INSTALL** the other o
 ---
 
 ## Installation
+
+> **First: unlock the engineering menu (GEM).** The `MIB3_Toolbox` screen only appears if the radio's GEM is enabled. This is done with a diagnostic program — VCDS, OBDeleven or ODIS — as an adaptation in module **5F**. Without it, the Toolbox installs but its screen never shows up.
 
 1. Download `MIB3-TOOLBOX-<version>-EN-INSTALL.zip` (or `-PL-` for Polish).
 2. Extract it to the **root of an empty USB stick** (FAT32).
@@ -83,7 +87,7 @@ Run `MIB3-TOOLBOX-<version>-XX-REMOVE.zip` the same way. It removes only the Too
 - **Safe mode.** After 4 unfinished boots in a row, all mods are switched off automatically. Turn it off in `Tools`.
 - **In-memory changes.** The screen colour, the Offroad tab and the GEM script fix live only in the HMI's memory. A radio restart always brings back the factory state.
 - **Read-only scanners.** The car data and screen scanners only observe. Nothing is sent to the car.
-- **Fazit.** Saves the radio state to the USB stick before the change. Without a stick, nothing is changed.
+- **Region patch.** `AA_wireless` saves the radio state to the USB stick before the change. Without a stick, nothing is changed.
 - **No licence bypass.** The Toolbox does not unlock licensed (FeC/SWaP) features.
 
 ---
@@ -98,26 +102,34 @@ Run `MIB3-TOOLBOX-<version>-XX-REMOVE.zip` the same way. It removes only the Too
 
 ## Credits
 
-- **James111223**: SmartLink (CarPlay / Android Auto),Sport Monitor and MOI3 TPMS Temperature. Published in the Toolbox with the author's permission.
-- The original climate mod and the wireless-AA region patch.
-- MIB3 Toolbox: GPS bridge, screen colour, Offroad tab, scanners, GEM fix and the Toolbox itself. Released under the MIT licence.
+- **Bolo9823**: the MIB3 Toolbox itself — GPS bridge, screen colour, Offroad tab, scanners, GEM fix and the GEM manager. Released under the MIT licence.
+- **James111223**: SmartLink (CarPlay / Android Auto), MOI3 TPMS Temperature, Extended Sport Monitor and the original climate mod the Toolbox's climate screen is based on. Published in the Toolbox with the author's permission.
+- The author of the wireless-AA region patch.
+
+## Price
+
+**This project is completely free.** You pay nothing to download, install or use any of it.
+
+If anyone — a "specialist", a workshop, or a listing on a marketplace — charges you for this software or claims it is their paid service, **they are scamming you.** Everything here you can install yourself, for free, from this page.
 
 ## Licence
 
 The Toolbox's own code is MIT-licensed. Third-party mods keep their authors' terms.
-**This software is free and not for sale. If you paid for it, you were scammed.**
 
 ---
 
 <details>
 <summary>🇵🇱 Po polsku</summary>
 
-**MIB3 Toolbox** to menedżer modów do radia VW MIB3 LG (MOI3), sterowany z menu serwisowego GEM. Toolbox wgrywasz raz z pendrive'a. Wszystkie mody instalujesz, usuwasz, włączasz i wyłączasz potem z ekranu `MIB3_Toolbox` w GEM.
+**MIB3 Toolbox** (autor: **Bolo9823**) to menedżer modów do radia VW MIB3 LG (MOI3), sterowany z menu serwisowego GEM. Toolbox wgrywasz raz z pendrive'a. Wszystkie mody instalujesz, usuwasz, włączasz i wyłączasz potem z ekranu `MIB3_Toolbox` w GEM.
 
 - Paczka polska: `MIB3-TOOLBOX-<wersja>-PL-INSTALL.zip`.
+- **Menu inżynierskie (GEM) trzeba najpierw odblokować programem diagnostycznym** (VCDS / OBDeleven / ODIS) — adaptacja w module 5F. Bez tego ekran `MIB3_Toolbox` się nie pojawi.
 - Instalacja: rozpakuj na pusty pendrive (FAT32), przytrzymaj MENU → Aktualizacja oprogramowania → USB. Po starcie odczekaj ok. 2 min.
 - „Stan modów” pokazuje wersje i informuje o dostępnych aktualizacjach.
 - CarPlay/AA: wersja PEŁNA (mapa w wirtualnych zegarach, zoom z kierownicy) albo LITE (bez mapy w zegarach, lżejsza, do zegarów analogowych).
+- Autorzy modów: **James111223** (SmartLink, temperatura opon, Sport Monitor, pierwotny mod klimatyzacji).
+- **Projekt całkowicie darmowy.** Jeśli ktoś („specjalista”, warsztat, ogłoszenie) każe sobie za to zapłacić — naciąga Cię. Wszystko wgrasz sam za darmo.
 - Używasz na własne ryzyko. Projekt nie jest powiązany z Volkswagen AG ani LG Electronics.
 
 </details>
