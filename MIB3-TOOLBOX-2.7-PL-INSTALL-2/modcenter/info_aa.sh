@@ -1,8 +1,8 @@
 #!/bin/sh
 unset LD_PRELOAD
 cat <<'TXT'
-=== FAZIT (BETA) ===
-Odblokowuje Nawigacje,Carplay/AA, zdejmuje ochronę komponentu
+=== CP off I aktywacja FEC ===
+Zdejmuje CP i aktywuje FEC
 Jednorazowa zmiana - przycisk ODBLOKUJ wysyla to samo
 polecenie co oryginalna lata z pendrive (ksend),
 potem radio samo sie restartuje.

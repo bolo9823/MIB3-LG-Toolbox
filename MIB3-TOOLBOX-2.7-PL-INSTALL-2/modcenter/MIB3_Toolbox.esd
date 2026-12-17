@@ -215,7 +215,7 @@ screen FAZIT Mody
 
 keyValue
 value String per 0x01c100e7 20
-label "Zdjęcie CP, aktywacja SWAP"
+label "CP off I FEC aktywacja"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_aa.sh"
@@ -250,6 +250,14 @@ label "WLACZ (od razu)"
 script
 value sys 1 0x0101 "/data/moi3-modcenter/offroad_off.sh"
 label "WYLACZ (po restarcie)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/offroad_icon_next.sh"
+label "Ikona zakladki: nastepna (+1)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/offroad_icon_prev.sh"
+label "Ikona zakladki: poprzednia (-1)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
