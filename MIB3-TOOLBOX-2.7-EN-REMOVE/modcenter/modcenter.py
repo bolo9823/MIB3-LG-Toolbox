@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# MOI3 Mod Center 2.7 - GEM control panel for the MOI3 mods (VW MIB3 LG / MOI3). Python 2.7 on the unit.
+# MOI3 Mod Center 2.8 - GEM control panel for the MOI3 mods (VW MIB3 LG / MOI3). Python 2.7 on the unit.
 #  * boot hook (with boot counter -> safe mode after 4 unfinished boots in a row)
 #  * loads a small agent into the HMI that fixes GEM "script" buttons in memory (GEM runs them as
 #    "cmd /c ..." on non-QNX systems); nothing on disk is changed for that
@@ -9,7 +9,7 @@
 # Free software (MIT License). Not for sale.
 from __future__ import print_function
 import os,sys,re,time,json,stat,socket,signal,struct,shutil,imp,glob,hashlib,zipfile,tempfile,subprocess
-VERSION='2.7'
+VERSION='2.8.7'
 LANG='en'   # 'en' in the English build
 BASE='/data/moi3-modcenter'
 AGENT_DIR=BASE+'/agent'
@@ -60,7 +60,7 @@ fi
 _TY=b'''        if [ -f /data/moi3-hmi-tyretemp/enabled ]; then echo 0 > /data/moi3-hmi-tyretemp/enabled 2>/dev/null || :; fi\n''';_SP=b'''        if [ -f /data/moi3-sport-page2/enabled ]; then echo 0 > /data/moi3-sport-page2/enabled 2>/dev/null || :; fi\n'''
 OLD_BLOCKS=[BLOCK.replace(_TY,b''),BLOCK.replace(_TY,b'').replace(_SP,b'')]   # 1.1-2.0.x, 1.0
 HOOKS=[c[0] for c in br.CANDIDATES]
-SCRIPTS=('offroad_on.sh','offroad_off.sh','info_offroad.sh','uiscan.sh','car_probe.sh','car_send.sh','info_car.sh','carscan.sh','carscan_save.sh','aa_region.sh','aa_read.sh','info_aa.sh','color_purple.sh','color_magenta.sh','color_pink.sh','color_red.sh','color_orange.sh','color_yellow.sh','color_lime.sh','color_green.sh','color_sky.sh','color_lavender.sh','color_white.sh','color_factory.sh','color_info.sh','info_color.sh','status.sh','gps.sh','gps_live.sh','gps_on.sh','gps_off.sh','climate_on.sh','climate_off.sh','sport_on.sh','sport_off.sh','smartlink_on.sh','smartlink_full.sh','smartlink_off.sh','gps_install.sh','gps_remove.sh','gps_test_nospeed.sh','gps_test_off.sh','tyre_on.sh','tyre_off.sh','tyre_install.sh','tyre_remove.sh','info_tyre.sh','climate_install.sh','climate_remove.sh','sport_install.sh','sport_remove.sh','info_gps.sh','info_climate.sh','info_sport.sh','info_smartlink.sh','logs.sh','safe_off.sh','reboot.sh','do_reboot.sh')
+SCRIPTS=('offroad_on.sh','offroad_off.sh','offroad_icon_next.sh','offroad_icon_prev.sh','info_offroad.sh','uiscan.sh','car_probe.sh','car_send.sh','info_car.sh','carscan.sh','carscan_save.sh','aa_region.sh','aa_read.sh','info_aa.sh','color_purple.sh','color_magenta.sh','color_pink.sh','color_red.sh','color_orange.sh','color_yellow.sh','color_lime.sh','color_green.sh','color_sky.sh','color_lavender.sh','color_white.sh','color_factory.sh','color_info.sh','info_color.sh','status.sh','gps.sh','gps_live.sh','gps_on.sh','gps_off.sh','climate_on.sh','climate_off.sh','sport_on.sh','sport_off.sh','smartlink_on.sh','smartlink_full.sh','smartlink_off.sh','gps_install.sh','gps_remove.sh','gps_test_nospeed.sh','gps_test_off.sh','tyre_on.sh','tyre_off.sh','tyre_install.sh','tyre_remove.sh','info_tyre.sh','climate_install.sh','climate_remove.sh','sport_install.sh','sport_remove.sh','info_gps.sh','info_climate.sh','info_sport.sh','info_smartlink.sh','logs.sh','safe_off.sh','reboot.sh','do_reboot.sh')
 
 def log(msg):
     try:
@@ -72,7 +72,19 @@ def strip_block(raw):
     if raw.count(BEGIN)==0 and raw.count(END)==0:return raw
     for known in [BLOCK]+OLD_BLOCKS:
         if raw.count(known)==1 and raw.count(BEGIN)==1 and raw.count(END)==1:return raw.replace(known,b'')
-    raise ValueError('foreign/duplicated MOI3-MODCENTER block - not touching')
+    # Block from any other Mod Center version: remove every complete BEGIN..END pair whose body is ours.
+    if raw.count(BEGIN)!=raw.count(END) or raw.count(BEGIN)>3:
+        raise ValueError('foreign/duplicated MOI3-MODCENTER block - not touching')
+    out=raw
+    while BEGIN in out:
+        a=out.index(BEGIN);b=out.find(END,a)
+        if b<0 or out.find(BEGIN,a+1,b)>=0:
+            raise ValueError('foreign/duplicated MOI3-MODCENTER block - not touching')
+        body=out[a:b]
+        if b'/data/moi3-modcenter/modcenter.py' not in body or len(body)>4000:
+            raise ValueError('foreign/duplicated MOI3-MODCENTER block - not touching')
+        out=out[:a]+out[b+len(END):]
+    return out
 def with_block(raw):
     base=strip_block(raw)
     if base.startswith(b'#!'):
@@ -282,7 +294,7 @@ def status_view():
         out.append(gps_line(lv)[10:])
     else:out.append('not installed (GPS_on_USB -> INSTALL)')
     out.append('')
-    out.append('--- Climate (dual zone, seats, pop-ups)')
+    out.append("--- Climate (dual zone, seats, pop-ups; based on James111223's mod)")
     if os.path.isfile(CLIMATE+'/app/climate.jar'):
         en=rdtxt(CLIMATE+'/enabled',8).strip()=='1'
         st=jload('/run/moi3-hmi-climate/status.json') or {}
@@ -290,7 +302,7 @@ def status_view():
         out.append('Enabled: %s   state: %s'%(yn(en),st.get('status','-')))
     else:out.append('not installed (Climate -> INSTALL)')
     out.append('')
-    out.append('--- Extended Sport Monitor')
+    out.append('--- Extended Sport Monitor (author James111223)')
     if os.path.isdir(SPORT) and (glob.glob(SPORT+'/*.jar') or glob.glob(SPORT+'/*/*.jar') or os.path.isfile(SPORT+'/enabled')):
         en=rdtxt(SPORT+'/enabled',8).strip()=='1'
         rt=jload(SPORT+'/runtime.json') or {}
@@ -572,12 +584,19 @@ def offroad_action(on):
     if CSTATE.get('offroad')==(who['pid'],who['stamp']):return 'The Offroad tab is already running (Vehicle > Driving data, bottom bar).'
     offroad_attach(who)
     return 'Offroad tab ON (prototype).\nLeave GEM: Vehicle > Driving data - the bottom bar should show an "Offroad"\nbutton next to "Sport". Test result: Tools > Save logs.'
+def offroad_icon(step):
+    try:cur=int(rdtxt(BASE+'/offroad_icon.txt').strip())
+    except Exception:cur=1059
+    cur=max(1,cur+step)
+    br.wfile(BASE+'/offroad_icon.txt','%d\n'%cur,0o644)
+    return 'Offroad tab icon: no. %d\nThe change shows in Driving data after about 1 s (the tab must be on).\nSaved across restarts. Look for an icon that suits offroad and note its number.'%cur
 def offroad_state():
     if not os.path.isfile(BASE+'/offroad_enabled'):return 'off'
     t=rdtxt(AGENT_DIR+'/offroad.log').strip().splitlines()
     return 'on'+(' - '+t[-1][13:][:60] if t else ' (not loaded yet)')
 def handle(action):
     if action in ('offroad_on','offroad_off'):return offroad_action(action=='offroad_on')
+    if action in ('offroad_icon_next','offroad_icon_prev'):return offroad_icon(1 if action=='offroad_icon_next' else -1)
     if action=='car_probe':return car_color('probe')
     if action=='car_send':return car_color('send')
     if action=='carscan':return carscan_start()
@@ -674,7 +693,7 @@ def handle(action):
         reboot_later(3)
         return 'Radio restart in 3 seconds...'
     return 'Unknown command: %s'%action
-ACTIONS=tuple(COLORS)+('color_info','aa_region','aa_read','carscan','carscan_save','car_probe','car_send','uiscan','offroad_on','offroad_off')+('tyre_on','tyre_off','tyre_install','tyre_remove','gps_test_nospeed','gps_test_off','gps_install','gps_remove','climate_install','climate_remove','sport_install','sport_remove','gps_on','gps_off','climate_on','climate_off','sport_on','sport_off','smartlink_on','smartlink_full','smartlink_off','logs','safe_off','reboot')
+ACTIONS=tuple(COLORS)+('color_info','aa_region','aa_read','carscan','carscan_save','car_probe','car_send','uiscan','offroad_on','offroad_off','offroad_icon_next','offroad_icon_prev')+('tyre_on','tyre_off','tyre_install','tyre_remove','gps_test_nospeed','gps_test_off','gps_install','gps_remove','climate_install','climate_remove','sport_install','sport_remove','gps_on','gps_off','climate_on','climate_off','sport_on','sport_off','smartlink_on','smartlink_full','smartlink_off','logs','safe_off','reboot')
 def prepare_dirs():
     for d,lab in ((REQ,b'*'),(VIEW,b'*')):
         if os.path.islink(d):raise ValueError('symlink '+d)
