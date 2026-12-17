@@ -1,7 +1,7 @@
 #!/bin/sh
 unset LD_PRELOAD
 cat <<'TXT'
-=== CP off I aktywacja FEC ===
+===  FAZIT ===
 Zdejmuje CP i aktywuje FEC
 Jednorazowa zmiana - przycisk ODBLOKUJ wysyla to samo
 polecenie co oryginalna lata z pendrive (ksend),
