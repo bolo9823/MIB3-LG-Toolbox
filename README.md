@@ -40,7 +40,7 @@ Lista z obrotami, mocą, momentem, ciśnieniem doładowania, temperaturami (olej
 ### Klimatyzacja – przyciski A/C i obiegu zamkniętego, ikony w okienku popup
 Mod ekranu klimatyzacji (na bazie moda Jamesa111223, który wymagał poprawki dla dwóch stref). Dodano przycisk **A/C** i przycisk **obiegu zamkniętego** oraz ikony w okienku **popup** po zmianie nawiewu. Tylko ekran 9,2".
 
-![Klimatyzacja](docs/img/climate.png)(docs/img/pu.png)
+![Klimatyzacja](docs/img/climate.png, docs/img/pu.png)
 
 ### Menu „MIB3 Toolbox” w ustawieniach systemu
 Mody włączasz i wyłączasz bez wchodzenia do GEM: Offroad, Sport Monitor, temperatura opon, kolor ekranu, klimatyzacja, CarPlay / Android Auto, stan GPS na USB, narzędzia (restart radia, zapis logów, zrzut ekranu). Menu jest włączone domyślnie, wyłączysz je w GEM (Narzędzia → Menu Toolbox w HMI). Język: polski, gdy radio ma język polski, w pozostałych przypadkach angielski.
