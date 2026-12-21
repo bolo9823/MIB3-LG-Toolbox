@@ -42,6 +42,8 @@ Mod ekranu klimatyzacji (na bazie moda Jamesa111223, który wymagał poprawki dl
 
 ![Klimatyzacja](docs/img/climate.png)
 
+![Klimatyzacja2](docs/img/pu.png)
+
 ### Menu „MIB3 Toolbox” w ustawieniach systemu
 Mody włączasz i wyłączasz bez wchodzenia do GEM: Offroad, Sport Monitor, temperatura opon, kolor ekranu, klimatyzacja, CarPlay / Android Auto, stan GPS na USB, narzędzia (restart radia, zapis logów, zrzut ekranu). Menu jest włączone domyślnie, wyłączysz je w GEM (Narzędzia → Menu Toolbox w HMI). Język: polski, gdy radio ma język polski, w pozostałych przypadkach angielski.
 
