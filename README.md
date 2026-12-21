@@ -112,9 +112,13 @@ A set of mods for the **VW MIB3 LG (MOI3)** head unit, controlled from the engin
   - **FULL** also has the Active Info Display (instrument cluster) features: the **CarPlay / Android Auto map on the cluster display** and **map zoom on the cluster** with the steering-wheel keys.
   - **LITE** has no cluster features (map and zoom are off; the cluster-map option defaults to OFF and should stay off).
 - **Offroad** – the radio's factory offroad monitor (wheel angle, altitude, compass) as a tab next to Sport. Needs an active SWaP "offroad" code; the Toolbox does not activate anything. ![Offroad](docs/img/offroad.png)
-- **Sport Monitor** – a second "Performance monitor" page: RPM, power, torque, charging pressure, oil / coolant / gearbox temperatures, gear, voltage and accelerations. Needs 5F adaptation: `menu_display_SportHMI` and `menu_display_SportHMI_over_threshold_high` = activated. Values the car does not send are shown as "—". ![Sport Monitor](docs/img/sport-monitor-list.png)
-- **Climate** – climate screen mod (based on James111223's mod, which needed a fix for dual-zone cars). Added an **A/C** button, a **recirculation** button and icons in the **popup** shown when the airflow changes. 9.2" screen only. ![Climate](docs/img/climate.png)
-- **MIB3 Toolbox in system settings** – switch Offroad, Sport Monitor, tyre temperature, screen colour, climate and CarPlay / Android Auto, see the GPS-on-USB state, and use tools (restart, save logs, screenshot) without opening GEM. It is on by default and can be turned off in GEM (Tools → Toolbox menu in HMI). The language is Polish when the radio is set to Polish, English otherwise. ![Toolbox menu in HMI](docs/img/toolbox-menu-hmi.png)
+- **Sport Monitor** – a second "Performance monitor" page: RPM, power, torque, charging pressure, oil / coolant / gearbox temperatures, gear, voltage and accelerations. Needs 5F adaptation: `menu_display_SportHMI` and `menu_display_SportHMI_over_threshold_high` = activated. Values the car does not send are shown as "—". 
+![Sport Monitor](docs/img/sport-monitor-list.png)
+- **Climate** – climate screen mod (based on James111223's mod, which needed a fix for dual-zone cars). Added an **A/C** button, a **recirculation** button and icons in the **popup** shown when the airflow changes. 9.2" screen only. 
+![Climate](docs/img/climate.png)
+![Drugie](docs/img/pu.png)
+- **MIB3 Toolbox in system settings** – switch Offroad, Sport Monitor, tyre temperature, screen colour, climate and CarPlay / Android Auto, see the GPS-on-USB state, and use tools (restart, save logs, screenshot) without opening GEM. It is on by default and can be turned off in GEM (Tools → Toolbox menu in HMI). The language is Polish when the radio is set to Polish, English otherwise. 
+![Toolbox menu in HMI](docs/img/toolbox-menu-hmi.png)
 
 | Mod | What it does |
 |---|---|
