@@ -79,7 +79,7 @@ Mody włączasz i wyłączasz bez wchodzenia do GEM: Offroad, Sport Monitor, tem
 
 ## Zmiany w modach Jamesa111223 (za jego zgodą)
 
-- **Sport Monitor:** chwilowy błąd rysowania strony (np. `NullPointerException` / `IndexOutOfBoundsException` podczas przebudowy widoków) nie wyłącza już strony do restartu; błąd jest ponawiany co 0,1 s i zapisywany do `ui_error.txt`. Ciśnienie doładowania na liście jest pokazywane jako nadciśnienie (bezwzględne − 1,013 bar), a poniżej 1000 obr/min jako 0 (sygnał z auta potrafi zostać na ostatniej wartości). Duży fabryczny zegar doładowania nie jest zmieniany.
+- **Sport Monitor:** chwilowy błąd rysowania strony (np. `NullPointerException` / `IndexOutOfBoundsException` podczas przebudowy widoków) nie wyłącza już strony do restartu; błąd jest ponawiany co 0,1 s i zapisywany do `ui_error.txt`. 
 - **Klimatyzacja 3.8:** poprawiona ikona okienka dla nawiewu „szyba + twarz”.
 
 ## Podziękowania i uwagi
@@ -144,7 +144,7 @@ A set of mods for the **VW MIB3 LG (MOI3)** head unit, controlled from the engin
 
 ## Changes to James111223's mods (with his permission)
 
-- **Sport Monitor:** a momentary drawing error (e.g. `NullPointerException` / `IndexOutOfBoundsException` while views are rebuilt) no longer switches the page off until restart; it retries every 0.1 s and writes `ui_error.txt`. Charging pressure on the list is shown as gauge pressure (absolute − 1.013 bar) and as 0 below 1000 rpm (the car's signal can stay at its last value). The large factory boost gauge is not changed.
+- **Sport Monitor:** a momentary drawing error (e.g. `NullPointerException` / `IndexOutOfBoundsException` while views are rebuilt) no longer switches the page off until restart; it retries every 0.1 s and writes `ui_error.txt`.
 - **Climate 3.8:** fixed the popup icon for "windshield + face" airflow.
 
 ## Credits and notes
