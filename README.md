@@ -28,7 +28,7 @@ Dodatkowo wersja **PEŁNA** (funkcje Active Info Display, czyli zestawu wskaźni
 W wersji **LITE** nie ma funkcji zestawu wskaźników (mapa i zoom są wyłączone, opcja mapy na zestawie jest domyślnie wyłączona i ma tak zostać).
 
 ### Offroad – zakładka w „Danych jazdy”
-Dodaje fabryczny monitor offroad (kąt kół, wysokość, kompas) jako zakładkę obok Sport. Wymaga aktywnego kodu SWaP „offroad” – Toolbox niczego nie aktywuje, tylko pokazuje zakładkę.
+Dodaje fabryczny monitor offroad (kąt kół, wysokość, kompas) jako zakładkę obok Sport. 
 
 ![Offroad](docs/img/offroad.png)
 
@@ -87,9 +87,8 @@ Mody włączasz i wyłączasz bez wchodzenia do GEM: Offroad, Sport Monitor, tem
 ## Podziękowania i uwagi
 
 - **James111223** – pomysł i kod Sport Monitor (`page2.jar`), klimatyzacji, temperatury opon (TPMS) i SmartLink (CarPlay/AA). Dziękuję za zgodę na publikację i modyfikacje.
-- Łatka regionu Android Auto bezprzewodowego – autor nieznany (nick nie jest mi znany).
 - Toolbox (menu GEM, menu w HMI, kolor ekranu, agenci, instalator): **Bolo9823**.
-- Toolbox nie omija licencji, kodów SWaP ani zabezpieczeń radia. Używasz na własne ryzyko; zawsze miej fabryczną kopię oprogramowania radia.
+- Używasz na własne ryzyko; zawsze miej fabryczną kopię oprogramowania radia.
 
 ---
 
@@ -111,7 +110,7 @@ A set of mods for the **VW MIB3 LG (MOI3)** head unit, controlled from the engin
   - Both versions: **CarPlay multi-touch** on the main screen; **Android Auto full screen** on the main display, also with multi-touch; iAP2 list fix and a bridge for the **CarPlay calls / contacts list**; CarPlay **no longer goes black** when the small parking-sensor (PDC) window appears.
   - **FULL** also has the Active Info Display (instrument cluster) features: the **CarPlay / Android Auto map on the cluster display** and **map zoom on the cluster** with the steering-wheel keys.
   - **LITE** has no cluster features (map and zoom are off; the cluster-map option defaults to OFF and should stay off).
-- **Offroad** – the radio's factory offroad monitor (wheel angle, altitude, compass) as a tab next to Sport. Needs an active SWaP "offroad" code; the Toolbox does not activate anything. ![Offroad](docs/img/offroad.png)
+- **Offroad** – the radio's factory offroad monitor (wheel angle, altitude, compass) as a tab next to Sport.  ![Offroad](docs/img/offroad.png)
 - **Sport Monitor** – a second "Performance monitor" page: RPM, power, torque, charging pressure, oil / coolant / gearbox temperatures, gear, voltage and accelerations. Needs 5F adaptation: `menu_display_SportHMI` and `menu_display_SportHMI_over_threshold_high` = activated. Values the car does not send are shown as "—". 
 ![Sport Monitor](docs/img/sport-monitor-list.png)
 - **Climate** – climate screen mod (based on James111223's mod, which needed a fix for dual-zone cars). Added an **A/C** button, a **recirculation** button and icons in the **popup** shown when the airflow changes. 9.2" screen only. 
@@ -156,6 +155,5 @@ A set of mods for the **VW MIB3 LG (MOI3)** head unit, controlled from the engin
 ## Credits and notes
 
 - **James111223** – idea and code of Sport Monitor (`page2.jar`), climate, tyre temperature (TPMS) and SmartLink (CarPlay/AA). Thank you for the permission to publish and modify.
-- Wireless Android Auto region patch – author unknown (I do not know the nickname).
 - Toolbox (GEM menu, HMI menu, screen colour, agents, installer): **Bolo9823**.
-- The Toolbox does not bypass licences, SWaP codes or radio protections. Use at your own risk and always keep a factory backup of the radio software.
+- Use at your own risk and always keep a factory backup of the radio software.
