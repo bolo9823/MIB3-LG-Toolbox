@@ -1,4 +1,0 @@
-#!/bin/sh
-
-/lge/app_ro/bin/disp_sysinfo.sh > /tmp/USB/PORT1/PART1/Sysinfo_SUCCESS.txt
-/lge/app_ro/bin/get_version_info.sh > /tmp/USB/PORT1/PART1/getversion_SUCCESS.txt
