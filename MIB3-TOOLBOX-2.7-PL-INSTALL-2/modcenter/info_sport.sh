@@ -12,6 +12,10 @@ WYMAGA adaptacji w module 5F (VCDS/OBDeleven):
   menu_display_SportHMI = activated
   menu_display_SportHMI_over_threshold_high = activated
 Bez tego strona Sport Monitora sie nie pokaze.
-WLACZ / WYLACZ po restarcie radia.
-ZAINSTALUJ / USUN: pendrive w porcie USB, potem restart.
+WLACZ / WYLACZ dziala OD RAZU (bez restartu radia).
+Strone Sport Monitora (page2.jar) wczytuje teraz sam Toolbox:
+nie ma procesu tla, instalacji z pendrive'a ani samowylaczania.
+Wlaczony mod startuje ok. 15 s po starcie HMI.
+Niezalezny od zakladki Offroad. Przelacznik jest tez w menu
+HMI: Ustawienia systemu > MIB3 Toolbox.
 TXT

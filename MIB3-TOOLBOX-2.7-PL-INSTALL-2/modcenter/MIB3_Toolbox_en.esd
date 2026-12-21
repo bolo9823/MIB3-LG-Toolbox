@@ -1,0 +1,359 @@
+# MIB3 Toolbox (MOI3 Mod Center 2.8) - GEM screens. Installed by MIB3-TOOLBOX-INSTALL, removed by MIB3-TOOLBOX-REMOVE.
+# GEM on this unit does not scroll: every screen keeps at most 7 rows (text + buttons + submenus).
+
+screen MIB3_Toolbox Main
+
+keyValue
+value String per 0x01c100e7 20
+label "MIB3 Toolbox v2.23.3 - mods for VW MIB3 LG (MOI3)"
+
+keyValue
+value String per 0x01c100e7 20
+label "WARNING: use at your own risk - it can damage the"
+
+keyValue
+value String per 0x01c100e7 20
+label "radio and void your warranty. Be careful!"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_status.sh"
+label "Mod status (Toolbox v2.23.3)"
+
+screen Mods MIB3_Toolbox
+
+screen Screen_colour MIB3_Toolbox
+
+keyValue
+value String per 0x01c100e7 20
+label "Radio accent colour (remembered)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_info_color.sh"
+label "What this mod does"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_factory.sh"
+label "Factory - colour mod off"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_info.sh"
+label "Colour status (diagnostics)"
+
+screen Tools MIB3_Toolbox
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_logs.sh"
+label "Save mod logs to USB"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_safe_off.sh"
+label "Turn safe mode off"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_menu_hmi_on.sh"
+label "Toolbox menu in the HMI: ON (immediately)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_menu_hmi_off.sh"
+label "Toolbox menu in the HMI: OFF (after restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_reboot.sh"
+label "Restart radio"
+
+screen GPS Tools
+
+keyValue
+value String per 0x01c100e7 20
+label "GPS on USB - tools"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_gps.sh"
+label "What the receiver sees (satellites)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_gps_live.sh"
+label "Live for 30 s"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_gps_test_nospeed.sh"
+label "GPS TEST: no speed (map ahead of the car?)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_gps_test_off.sh"
+label "GPS TEST: off (normal operation)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_gps_remove.sh"
+label "REMOVE GPS bridge"
+
+screen Advanced Tools
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_fast_check.sh"
+label "Fast start - capability test (no changes)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_fast_install.sh"
+label "Fast start - INSTALL (changes the HMI script)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_fast_on.sh"
+label "Fast start - ON"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_fast_off.sh"
+label "Fast start - OFF (from the next start)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_fast_restore.sh"
+label "RESTORE the factory HMI start"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_screenshot.sh"
+label "Radio screenshot in 15 s (to USB stick)"
+
+screen Diagnostics Advanced
+
+keyValue
+value String per 0x01c100e7 20
+label "Tests and diagnosis (read-only / tests)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_carscan.sh"
+label "Car data: START 10 min scan (start the engine)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_carscan_save.sh"
+label "Car data: save the scan result to USB stick"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_welcome_diag.sh"
+label "Welcome sound - diagnosis (to USB stick)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_welcome_play.sh"
+label "Welcome sound - play TEST"
+
+screen Climate Mods
+
+keyValue
+value String per 0x01c100e7 20
+label "Climate: dual zone, heated seats, pop-ups (9.2 screen)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_info_climate.sh"
+label "What this mod does"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_climate_on.sh"
+label "ON (immediately)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_climate_off.sh"
+label "OFF (after restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_climate_update.sh"
+label "UPDATE to the new version (USB stick + restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_climate_remove.sh"
+label "REMOVE (USB stick + restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_reboot.sh"
+label "Restart radio"
+
+screen Sport_Monitor Mods
+
+keyValue
+value String per 0x01c100e7 20
+label "Extended Sport Monitor - car data"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_info_sport.sh"
+label "What this mod does"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_sport_on.sh"
+label "ON (immediately)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_sport_off.sh"
+label "OFF (immediately)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_reboot.sh"
+label "Restart radio"
+
+screen Tyre_temperature Mods
+
+keyValue
+value String per 0x01c100e7 20
+label "Tyre temperature in TPMS (author James111223)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_info_tyre.sh"
+label "What this mod does"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_tyre_on.sh"
+label "ON (immediately)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_tyre_off.sh"
+label "OFF (immediately)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_reboot.sh"
+label "Restart radio"
+
+screen CarPlay_AA Mods
+
+keyValue
+value String per 0x01c100e7 20
+label "CarPlay/AA (SmartLink 1.0.2, author James111223)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_info_smartlink.sh"
+label "What this mod does / LITE vs FULL"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_smartlink_on.sh"
+label "INSTALL LITE (USB stick + restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_smartlink_full.sh"
+label "INSTALL FULL (USB stick + restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_smartlink_update.sh"
+label "UPDATE to the new version (USB stick, 2 restarts)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_smartlink_off.sh"
+label "REMOVE (restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_reboot.sh"
+label "Restart radio"
+
+screen GPS_on_USB Mods
+
+keyValue
+value String per 0x01c100e7 20
+label "GPS on USB - for cars without OCU (u-blox receiver)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_info_gps.sh"
+label "What this mod does"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_gps_on.sh"
+label "ON"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_gps_off.sh"
+label "OFF"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_gps_install.sh"
+label "INSTALL / UPDATE GPS bridge"
+
+screen FAZIT Mods
+
+keyValue
+value String per 0x01c100e7 20
+label "Cleaning FAZIT and activation FEC/SWAP"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_info_aa.sh"
+label "What this mod does"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_aa_read.sh"
+label "READ state to USB (no changes)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_aa_region.sh"
+label "UNLOCK (backup to USB + change + restart)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_reboot.sh"
+label "Restart radio"
+
+screen Offroad Mods
+
+keyValue
+value String per 0x01c100e7 20
+label "Offroad tab in Driving data"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_info_offroad.sh"
+label "What this mod does"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_offroad_on.sh"
+label "ON (immediately)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_offroad_off.sh"
+label "OFF (immediately)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_reboot.sh"
+label "Restart radio"
+
+screen Colours_VW Screen_colour
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_red.sh"
+label "Red (VW)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_orange.sh"
+label "Orange (VW)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_yellow.sh"
+label "Yellow (VW)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_lime.sh"
+label "Lime (VW)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_green.sh"
+label "Green (VW)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_sky.sh"
+label "Sky blue (VW)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_lavender.sh"
+label "Lavender (VW)"
+
+screen Colours_other Screen_colour
+
+keyValue
+value String per 0x01c100e7 20
+label "Pink (VW) and colours outside the VW table"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_pink.sh"
+label "Pink (VW)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_purple.sh"
+label "Purple"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_magenta.sh"
+label "Magenta"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/en_color_white.sh"
+label "White"
+

@@ -5,7 +5,7 @@ B=/data/moi3-modcenter
 : > $B/req/gps_on 2>/dev/null || { echo "Nie moge wyslac polecenia - Mod Center nie dziala?"; exit 0; }
 echo "Wykonuje..."
 i=0
-while [ -e $B/req/gps_on ] && [ $i -lt 30 ]; do sleep 1; i=$((i+1)); done
+while [ -e $B/req/gps_on ] && [ $i -lt 120 ]; do sleep 1; i=$((i+1)); done
 if [ -e $B/req/gps_on ]; then
     rm -f $B/req/gps_on
     echo "Mod Center nie odpowiada - zrestartuj radio i sprobuj ponownie."

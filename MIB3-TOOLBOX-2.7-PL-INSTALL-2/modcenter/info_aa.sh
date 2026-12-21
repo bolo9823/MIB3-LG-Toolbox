@@ -1,8 +1,8 @@
 #!/bin/sh
 unset LD_PRELOAD
 cat <<'TXT'
-===  FAZIT ===
-Zdejmuje CP i aktywuje FEC
+=== FAZIT ===
+Sluzy do zdjecia ochrony komponentu oraz aktywacji FEC/SWAP
 Jednorazowa zmiana - przycisk ODBLOKUJ wysyla to samo
 polecenie co oryginalna lata z pendrive (ksend),
 potem radio samo sie restartuje.

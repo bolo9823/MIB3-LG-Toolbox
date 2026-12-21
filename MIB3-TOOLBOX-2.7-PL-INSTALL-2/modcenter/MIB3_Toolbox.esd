@@ -5,7 +5,7 @@ screen MIB3_Toolbox Main
 
 keyValue
 value String per 0x01c100e7 20
-label "MIB3 Toolbox v2.8.8 - mody do VW MIB3 LG (MOI3)"
+label "MIB3 Toolbox v2.23.3 - mody do VW MIB3 LG (MOI3)"
 
 keyValue
 value String per 0x01c100e7 20
@@ -17,7 +17,7 @@ label "i spowodowac utrate gwarancji. Ostroznie!"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/status.sh"
-label "Stan modow (Toolbox v2.8.8)"
+label "Stan modow (Toolbox v2.23.3)"
 
 screen Mody MIB3_Toolbox
 
@@ -33,29 +33,13 @@ label "Co robi ten mod (opis)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/color_factory.sh"
-label "Niebieski - fabryczny"
+label "Fabryczny - mod koloru wylaczony"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/color_info.sh"
 label "Stan koloru (diagnostyka)"
 
 screen Narzedzia MIB3_Toolbox
-
-keyValue
-value String per 0x01c100e7 20
-label "Skaner danych auta, logi, restart"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/carscan.sh"
-label "Skaner danych auta (10 min, tylko odczyt)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/uiscan.sh"
-label "Skaner ekranow (5 min, tylko odczyt)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/carscan_save.sh"
-label "Zapisz skany na pendrive"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/logs.sh"
@@ -66,18 +50,22 @@ value sys 1 0x0101 "/data/moi3-modcenter/safe_off.sh"
 label "Wylacz tryb awaryjny"
 
 script
+value sys 1 0x0101 "/data/moi3-modcenter/menu_hmi_on.sh"
+label "Menu Toolbox w HMI: WLACZ (od razu)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/menu_hmi_off.sh"
+label "Menu Toolbox w HMI: WYLACZ (po restarcie)"
+
+script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
 label "Restart radia"
 
-screen GPS_na_USB Mody
+screen GPS Narzedzia
 
 keyValue
 value String per 0x01c100e7 20
-label "GPS na USB - odbiornik u-blox zamiast anteny"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/info_gps.sh"
-label "Co robi ten mod (opis)"
+label "GPS na USB - narzedzia"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/gps.sh"
@@ -88,12 +76,64 @@ value sys 1 0x0101 "/data/moi3-modcenter/gps_live.sh"
 label "Na zywo przez 30 s"
 
 script
-value sys 1 0x0101 "/data/moi3-modcenter/gps_on.sh"
-label "WLACZ"
+value sys 1 0x0101 "/data/moi3-modcenter/gps_test_nospeed.sh"
+label "GPS TEST: bez predkosci (mapa wyprzedza auto?)"
 
 script
-value sys 1 0x0101 "/data/moi3-modcenter/gps_off.sh"
-label "WYLACZ"
+value sys 1 0x0101 "/data/moi3-modcenter/gps_test_off.sh"
+label "GPS TEST: wylacz (normalna praca)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/gps_remove.sh"
+label "USUN most GPS"
+
+screen Zaawansowane Narzedzia
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/fast_check.sh"
+label "Szybki start - test mozliwosci (bez zmian)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/fast_install.sh"
+label "Szybki start - ZAINSTALUJ (zmiana skryptu HMI)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/fast_on.sh"
+label "Szybki start - WLACZ"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/fast_off.sh"
+label "Szybki start - WYLACZ (od nast. startu)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/fast_restore.sh"
+label "PRZYWROC fabryczny start HMI"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/screenshot.sh"
+label "Zrzut ekranu radia za 15 s (na pendrive)"
+
+screen Diagnostyka Zaawansowane
+
+keyValue
+value String per 0x01c100e7 20
+label "Testy i diagnoza (odczyt / proby)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/carscan.sh"
+label "Dane z auta: START skanu 10 min (odpal silnik)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/carscan_save.sh"
+label "Dane z auta: zapisz wynik skanu na pendrive"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/welcome_diag.sh"
+label "Dzwiek powitalny - diagnoza (na pendrive)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/welcome_play.sh"
+label "Dzwiek powitalny - PROBA odtworzenia"
 
 screen Klimatyzacja Mody
 
@@ -107,15 +147,15 @@ label "Co robi ten mod (opis)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/climate_on.sh"
-label "WLACZ (po restarcie)"
+label "WLACZ (od razu)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/climate_off.sh"
 label "WYLACZ (po restarcie)"
 
 script
-value sys 1 0x0101 "/data/moi3-modcenter/climate_install.sh"
-label "ZAINSTALUJ (pendrive + restart)"
+value sys 1 0x0101 "/data/moi3-modcenter/climate_update.sh"
+label "AKTUALIZUJ do nowej wersji (pendrive + restart)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/climate_remove.sh"
@@ -137,19 +177,11 @@ label "Co robi ten mod (opis)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/sport_on.sh"
-label "WLACZ (po restarcie)"
+label "WLACZ (od razu)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/sport_off.sh"
-label "WYLACZ (po restarcie)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/sport_install.sh"
-label "ZAINSTALUJ (pendrive + restart)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/sport_remove.sh"
-label "USUN (pendrive + restart)"
+label "WYLACZ (od razu)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
@@ -167,19 +199,11 @@ label "Co robi ten mod (opis)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/tyre_on.sh"
-label "WLACZ (po restarcie)"
+label "WLACZ (od razu)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/tyre_off.sh"
-label "WYLACZ (po restarcie)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/tyre_install.sh"
-label "ZAINSTALUJ (pendrive + restart)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/tyre_remove.sh"
-label "USUN (pendrive + restart)"
+label "WYLACZ (od razu)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
@@ -204,6 +228,10 @@ value sys 1 0x0101 "/data/moi3-modcenter/smartlink_full.sh"
 label "ZAINSTALUJ PELNA (pendrive + restart)"
 
 script
+value sys 1 0x0101 "/data/moi3-modcenter/smartlink_update.sh"
+label "AKTUALIZUJ do nowej wersji (pendrive, 2 restarty)"
+
+script
 value sys 1 0x0101 "/data/moi3-modcenter/smartlink_off.sh"
 label "USUN (restart)"
 
@@ -211,11 +239,33 @@ script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
 label "Restart radia"
 
-screen Fazit Mody
+screen GPS_na_USB Mody
 
 keyValue
 value String per 0x01c100e7 20
-label "Zdejmuje CP i aktywuje FEC"
+label "GPS na USB - dla aut bez OCU (odbiornik u-blox)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/info_gps.sh"
+label "Co robi ten mod (opis)"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/gps_on.sh"
+label "WLACZ"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/gps_off.sh"
+label "WYLACZ"
+
+script
+value sys 1 0x0101 "/data/moi3-modcenter/gps_install.sh"
+label "ZAINSTALUJ / AKTUALIZUJ most GPS"
+
+screen FAZIT Mody
+
+keyValue
+value String per 0x01c100e7 20
+label "zdjecie ochrony komponentu oraz aktywacja FEC/SWAP (eksperymentalne)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/info_aa.sh"
@@ -249,41 +299,7 @@ label "WLACZ (od razu)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/offroad_off.sh"
-label "WYLACZ (po restarcie)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/offroad_icon_next.sh"
-label "Ikona zakladki: nastepna (+1)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/offroad_icon_prev.sh"
-label "Ikona zakladki: poprzednia (-1)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
-label "Restart radia"
-
-screen Instalacja_i_testy GPS_na_USB
-
-keyValue
-value String per 0x01c100e7 20
-label "Most GPS: instalacja i testy"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/gps_install.sh"
-label "ZAINSTALUJ / AKTUALIZUJ most GPS"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/gps_remove.sh"
-label "USUN most GPS"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/gps_test_nospeed.sh"
-label "TEST: bez predkosci GPS (mapa wyprzedza auto?)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/gps_test_off.sh"
-label "TEST: wylacz (normalna praca)"
+label "WYLACZ (od razu)"
 
 script
 value sys 1 0x0101 "/data/moi3-modcenter/reboot.sh"
@@ -340,22 +356,4 @@ label "Purpurowy"
 script
 value sys 1 0x0101 "/data/moi3-modcenter/color_white.sh"
 label "Bialy"
-
-screen Kolor_do_auta Kolor_ekranu
-
-keyValue
-value String per 0x01c100e7 20
-label "Wysylanie koloru do auta / kokpitu (TEST)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/info_car.sh"
-label "Co to robi (opis)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/car_probe.sh"
-label "SPRAWDZ obsluge ambientu (bez wysylania)"
-
-script
-value sys 1 0x0101 "/data/moi3-modcenter/car_send.sh"
-label "WYSLIJ zapamietany kolor do auta"
 
